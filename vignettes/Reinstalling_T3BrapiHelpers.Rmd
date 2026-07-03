@@ -2,7 +2,11 @@
 title: "Reinstalling T3BrapiHelpers as Developer"
 author: "Jean-Luc Jannink"
 date: "2026-07-03"
-output: html_document
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Reinstalling_T3BrapiHelpers}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
@@ -10,10 +14,10 @@ knitr::opts_chunk$set(echo = TRUE)
 here::i_am("vignettes/Reinstalling_T3BrapiHelpers.Rmd")
 ```
 
-## Reinstall after you have made changes
-
+## Reinstall after you have made changes.  
+This reinstall increments the sub-sub-version.  
 ```{r Reinstall T3BH}
-devtools::install_github("TriticeaeToolbox/BrAPI.R")
+remove.packages("T3BrapiHelpers")
 library(tidyverse)
 
 # In case you have made changes to the T3BrapiHelpers package and
@@ -31,19 +35,19 @@ if (reinstall_T3BrapiHelpers){
               "/Users/jj332/Documents/GitRepo/T3BrapiHelpers/DESCRIPTION")
 
   # Document
-  devtools::document("/Users/jj332/Documents/GitRepo/T3BrapiHelpers")
+  devtools::document(here::here())
 
   # Install
-  useGitHub <- TRUE
+  useGitHub <- FALSE
   if (useGitHub){
     devtools::install_github("jeanlucj/T3BrapiHelpers")
   } else{
-    devtools::install("/Users/jj332/Documents/GitRepo/T3BrapiHelpers")
+    devtools::install(here::here())
   }
 }
 
 # Check the package.  This is good QC practice.  Warning: it takes a minute
-devtools::check(
+devtools::check(here::here(),
   document = FALSE,
   args = "--no-manual"
 )
