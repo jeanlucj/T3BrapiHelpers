@@ -41,7 +41,7 @@ find_other_studies_evaluating_same_germplasm <- function(study_id, brapi_conn,
   other_studies <- this_study_germ$germplasm_db_id |>
     purrr::map(.f=get_trial_ids_from_germplasm_id,
                brapi_conn=brapi_conn,
-               .progress=TRUE)
+               .progress="Trial ids from germplasm id")
 
   other_studies_tabyl <- janitor::tabyl(unlist(other_studies)) |>
     dplyr::select(-percent) |>

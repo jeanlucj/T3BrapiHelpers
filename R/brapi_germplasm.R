@@ -111,7 +111,7 @@ get_germplasm_from_trial_vec <- function(study_id_vec, brapi_connection, verbose
     get_germplasm_from_single_trial,
     brapi_connection = brapi_connection,
     verbose = verbose,
-    .progress = !verbose
+    .progress = ifelse(verbose, FALSE, "Germplasm from trial vector")
   )
 
   return(dplyr::bind_rows(germ_meta_list) |>
@@ -210,7 +210,8 @@ get_geno_protocol_from_germ_vec <- function(germ_id_vec, brapi_connection, verbo
                     get_geno_protocol_from_single_germ,
                     brapi_connection=brapi_connection,
                     verbose=verbose,
-                    .progress=!verbose) |>
+                    .progress = ifelse(verbose, FALSE,
+                                       "Geno protocol from germplasm vector")) |>
            dplyr::bind_rows() |>
            janitor::clean_names())
 }
@@ -294,7 +295,7 @@ get_trial_from_germplasm_vec <- function(germplasm_id_vec, brapi_connection,
     get_trial_from_single_germplasm,
     brapi_connection = brapi_connection,
     verbose = verbose,
-    .progress = !verbose
+    .progress = ifelse(verbose, FALSE, "Trials from germplasm vector")
   )
 
   return(dplyr::bind_rows(germ_meta_list) |> janitor::clean_names())

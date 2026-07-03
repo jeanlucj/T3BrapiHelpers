@@ -163,7 +163,8 @@ get_traits_from_trial_vec <- function(study_id_vec, brapi_connection,
                                 get_traits_from_single_trial,
                                 brapi_connection=brapi_connection,
                                 verbose=verbose,
-                                .progress=!verbose)
+                                .progress = ifelse(verbose, FALSE,
+                                                   "Traits from trial vector"))
   # Compile a tibble with either names or ids in one cell
   id_or_name <- ifelse(id_or_name == "name", 2, 1)
   make_study_id_row <- function(idx){
@@ -248,8 +249,6 @@ get_traits_from_single_trial <- function(study_id, brapi_connection, verbose=F){
 #' }
 #'
 #' @export
-# I don't know if I'm doing it wrong, but the response is always ALL the
-# locations, so I have to filter after
 get_lat_long_elev_from_location_vec <- function(loc_vec, brapi_connection,
                                           id_or_name="name"){
   loc_search_to_row <- function(loc_list){

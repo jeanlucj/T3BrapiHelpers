@@ -55,7 +55,7 @@ geno_projects <- purrr::map(
     res <- conn$wizard(data_type="genotyping_projects",
                        filters=list(genotyping_protocols=pid))$content
   },
-  .progress=TRUE)
+  .progress="Geno projects from protocols")
 
 genotyping_protocols <- genotyping_protocols |>
   dplyr::mutate(
@@ -77,7 +77,7 @@ project_accessions <- purrr::map(
     res <- conn$wizard(data_type="accessions",
                        filters=list(genotyping_projects=pid))$content[[1]]
   },
-  .progress = TRUE)
+  .progress = "Accessions from geno protocols")
 
 genotyping_protocols <- genotyping_protocols |>
   dplyr::mutate(
