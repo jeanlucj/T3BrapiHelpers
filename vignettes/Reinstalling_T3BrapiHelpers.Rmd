@@ -1,0 +1,52 @@
+---
+title: "Reinstalling T3BrapiHelpers as Developer"
+author: "Jean-Luc Jannink"
+date: "2026-07-03"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+here::i_am("vignettes/Reinstalling_T3BrapiHelpers.Rmd")
+```
+
+## Reinstall after you have made changes
+
+```{r Reinstall T3BH}
+devtools::install_github("TriticeaeToolbox/BrAPI.R")
+library(tidyverse)
+
+# In case you have made changes to the T3BrapiHelpers package and
+# you want to reinstall
+reinstall_T3BrapiHelpers <- TRUE
+if (reinstall_T3BrapiHelpers){
+  # Increment the version number in the DESCRIPTION
+  descrip <- readr::read_lines(
+    "/Users/jj332/Documents/GitRepo/T3BrapiHelpers/DESCRIPTION")
+  versionLine <- grep("Version", descrip)
+  versionSplt <- strsplit(descrip[versionLine], split=".", fixed=T)
+  versionSplt[[1]][3] <- as.numeric(versionSplt[[1]][3]) + 1
+  descrip[versionLine] <- paste(versionSplt[[1]], collapse=".")
+  readr::write_lines(descrip,
+              "/Users/jj332/Documents/GitRepo/T3BrapiHelpers/DESCRIPTION")
+
+  # Document
+  devtools::document("/Users/jj332/Documents/GitRepo/T3BrapiHelpers")
+
+  # Install
+  useGitHub <- TRUE
+  if (useGitHub){
+    devtools::install_github("jeanlucj/T3BrapiHelpers")
+  } else{
+    devtools::install("/Users/jj332/Documents/GitRepo/T3BrapiHelpers")
+  }
+}
+
+# Check the package.  This is good QC practice.  Warning: it takes a minute
+devtools::check(
+  document = FALSE,
+  args = "--no-manual"
+)
+
+library(T3BrapiHelpers)
+```
