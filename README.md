@@ -3,11 +3,6 @@
 
 # T3BrapiHelpers
 
-<!-- badges: start -->
-
-[![R-CMD-check](https://github.com/jeanlucj/T3BrapiHelpers/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jeanlucj/T3BrapiHelpers/actions/workflows/R-CMD-check.yaml)
-<!-- badges: end -->
-
 Helpers for working with **BrAPI** services and **The Triticeae Toolbox
 (T3)** from R. This package provides small, composable utilities that
 make it easier to authenticate, query, and transform BrAPI data into
