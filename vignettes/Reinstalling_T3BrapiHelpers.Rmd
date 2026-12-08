@@ -16,7 +16,16 @@ here::i_am("vignettes/Reinstalling_T3BrapiHelpers.Rmd")
 
 ## Reinstall after you have made changes.  
 This reinstall increments the sub-sub-version.  
-```{r Reinstall T3BH}
+
+The chunk below is **not evaluated** (`eval = FALSE`), and must stay that way.
+`R CMD check` *runs* every vignette, and this one reinstalls and checks the
+package: evaluating it during a check starts a check inside a check inside a
+check. Each level also increments `Version:` in the working copy's DESCRIPTION
+by absolute path, so the nesting is visible afterwards as a version that has
+jumped by the number of levels it reached. Run these lines by hand, in the
+console, one at a time.
+
+```{r Reinstall T3BH, eval=FALSE}
 remove.packages("T3BrapiHelpers")
 library(tidyverse)
 
@@ -46,7 +55,8 @@ if (reinstall_T3BrapiHelpers){
   }
 }
 
-# Check the package.  This is good QC practice.  Warning: it takes a minute
+# Check the package.  This is good QC practice.  Warning: it takes a minute.
+# Never let this line run inside a check -- see the note above the chunk.
 devtools::check(here::here(),
   document = FALSE,
   args = "--no-manual"

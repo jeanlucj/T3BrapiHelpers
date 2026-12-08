@@ -38,9 +38,50 @@ T3BrapiHelpers is an R package providing helper functions for working with BrAPI
    - `find_other_studies_evaluating_same_germplasm()`: finds trials with common germplasm
    - `make_predictathon_file_structure()`: creates standardized output for T3 Predictathon competitions
 
-4. **Statistical Utilities** (`R/covariance_combiner.R`)
-   - EM algorithm for combining partial covariance matrices
-   - Used for genomic relationship matrix operations
+4. **Deprecated: `covariance_combiner()`** (`R/covariance_combiner-deprecated.R`)
+   - A shim forwarding to `T3GenoTools::covariance_combiner(eps = 0, loglik_eps = 0)`,
+     which reproduces the old implementation bit for bit. Do not add EM or other
+     numerical code here -- see "Scope boundary" below.
+
+## Installing while T3Cache is unreleased
+
+`T3Cache` is a sibling repository (`../T3Cache`) and is **not on GitHub yet**, so
+nothing in `Remotes:` can resolve it. Install it first, and after any change to
+it:
+
+```sh
+R CMD INSTALL ../T3Cache
+```
+
+Add `github::jeanlucj/T3Cache` to `Remotes:` once that repository is pushed --
+until then CI cannot build this package. Beware also that a plain
+`devtools::install()` resolves `Remotes:` and will overwrite a locally modified
+`T3GenoTools` with GitHub's released version; use `R CMD INSTALL .` while the two
+are being changed together.
+
+## Scope boundary with T3Cache and T3GenoTools
+
+This package asks the server a question about **metadata** and returns a tidy
+answer: trials, germplasm, traits, locations, synonyms. `../T3GenoTools` turns
+**genotype data into relationship matrices**. `../T3Cache` holds the cache
+machinery -- roots, database partitions, request keys, hashes, locks -- and knows
+nothing about BrAPI.
+
+- **This package is no longer stateless.** It owns the `germplasm/` tier of the
+  shared cache (`t3_germplasm_table()`), because a whole-database germplasm table
+  is a metadata answer and every repository needs the same one. What it must not
+  own is the machinery: never reimplement a key, a hash, a lock or a path -- call
+  T3Cache. Nothing else may cache germplasm.
+- **If it does numerical modelling, it does not belong here.** No linear algebra,
+  EM, imputation or GRM arithmetic.
+
+Dependency direction: T3Cache depends on nothing but base R; this package and
+T3GenoTools both `Imports:` it. T3GenoTools `Imports:` this package (for the
+germplasm table and the synonym functions). This package lists T3GenoTools only
+in `Suggests:`, and only for the deprecated `covariance_combiner()` shim; an
+`Imports:` edge back would be a cycle.
+
+The full note is `../T3GenoTools/SCOPE.md`; keep the two in step.
 
 ### Function Naming Patterns
 

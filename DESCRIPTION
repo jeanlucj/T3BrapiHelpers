@@ -1,7 +1,7 @@
 Type: Package
 Package: T3BrapiHelpers
 Title: Functions To Get Metadata On Trials And Accessions From T3 With BrAPI
-Version: 0.9.2
+Version: 0.9.5
 Authors@R:
   c(
     person("Mulderrig", "Timothy", , "tm639@cornell.edu", 
@@ -14,8 +14,11 @@ Authors@R:
       role = c("aut", "cre"),
       comment = c(ORCID = "0000-0003-4849-628X"))
   )
-Description: More about what it does (maybe more than one line).
-    Continuation lines should be indented.
+Description: Wrappers on the BrAPI endpoints of a Triticeae Toolbox (T3)
+    Breedbase instance that answer metadata questions with tidy data frames:
+    trials, germplasm, traits, locations and synonyms. It also owns the one
+    whole-database germplasm table every project shares, kept in the
+    'T3Cache' cache.
 License: MIT + file LICENSE
 URL: https://jeanlucj.github.io/T3BrapiHelpers/
 Imports: 
@@ -24,18 +27,26 @@ Imports:
     readr,
     httr,
     janitor,
-    Matrix,
     purrr,
-    tibble
+    T3Cache,
+    tibble,
+    utils
 Suggests: 
+    here,
     knitr,
     rmarkdown,
-    tidyr
+    T3GenoTools,
+    testthat (>= 3.0.0),
+    tidyr,
+    withr
 VignetteBuilder: 
     knitr
 Remotes:
-    github::TriticeaeToolbox/BrAPI.R
+    github::TriticeaeToolbox/BrAPI.R,
+    github::jeanlucj/T3Cache,
+    github::jeanlucj/T3GenoTools
 Encoding: UTF-8
 LazyData: true
+Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.0

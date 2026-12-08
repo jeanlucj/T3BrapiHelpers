@@ -17,21 +17,31 @@ export(get_trial_from_germplasm_vec)
 export(get_trial_from_single_germplasm)
 export(get_trial_meta_data_from_trial_vec)
 export(make_predictathon_file_structure)
-importFrom(Matrix,solve)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,distinct)
-importFrom(dplyr,filter)
-importFrom(dplyr,if_else)
-importFrom(dplyr,mutate)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(httr,POST)
-importFrom(httr,content)
-importFrom(httr,timeout)
-importFrom(janitor,clean_names)
-importFrom(janitor,tabyl)
-importFrom(purrr,map)
-importFrom(purrr,pmap)
+export(t3_alias_lookup)
+export(t3_germplasm_table)
+export(t3_germplasm_terms)
+importFrom(dplyr,
+  .data,
+  bind_rows,
+  distinct,
+  filter,
+  if_else,
+  mutate,
+  rename,
+  select
+)
+importFrom(httr,
+  POST,
+  content,
+  timeout
+)
+importFrom(janitor,
+  clean_names,
+  tabyl
+)
+importFrom(purrr,
+  map,
+  pmap
+)
 importFrom(readr,write_csv)
-importFrom(stats,cov)
 importFrom(tibble,tibble)
